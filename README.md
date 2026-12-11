@@ -38,6 +38,32 @@ shown separately and don't count.
 Bank names are merged across sources ("GTB Corporate", "GTBank" and "GTCO"
 are one bank).
 
+## One-tap reports from people
+
+Anyone can tap to report that a bank's transfers, app, USSD, card or ATM
+isn't working. `api/report.js` counts it and `api/reports.js` returns the last
+hour per country, cached for 20 seconds at the edge.
+
+Counts live in Redis sorted sets, one per country per 5-minute window, so
+reading the last hour is a single pipelined request and old windows expire on
+their own. Only real banks and apps from a fixed list (`lib/banks.js`) are
+accepted, so the counter can't be filled with invented names.
+
+No name, number or IP address is stored. To stop one person flooding the
+count, a salted SHA-256 of the IP and the date is kept for 30 minutes per
+bank, and capped at 20 reports an hour. The salt changes the hash every day.
+
+When people at three or more different banks report failed transfers within
+30 minutes, the country verdict says it points to the national system.
+
+Banks that no company publishes a status for (PalmPay, Capitec, GCB and
+others) still appear, with people's reports as their only signal.
+
+Storage is Upstash Redis on its free tier, connected from the Vercel
+project's Storage tab, which sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`
+(or the `UPSTASH_REDIS_REST_*` pair). Set `REPORT_SALT` to any random string.
+Without storage the site still works; the report buttons are hidden.
+
 ## Failed transaction helper (Nigeria)
 
 Picks the Central Bank of Nigeria timeline for the type of transaction (24
@@ -54,13 +80,18 @@ anywhere.
 No dependencies. Node 20+.
 
 ```
-node --test          # tests against saved copies of the real feeds
+node --test          # tests against saved copies of the real feeds and an in-memory Redis
 npx vercel dev       # site and API locally
 ```
 
 ```
 api/status.js        Vercel function: fetch sources, aggregate, cache 60 s at the edge
+api/report.js        POST one problem report
+api/reports.js       GET the last hour of reports for a country
 lib/normalize.js     parsing, bank-name merging, staleness, country verdicts
+lib/reports.js       validation, rate limits, 5-minute windows, crowd verdict
+lib/store.js         tiny Upstash Redis REST client
+lib/banks.js         banks and apps people can report, per country
 public/index.html    the site
 test/                node:test, with fixtures captured from each feed
 ```

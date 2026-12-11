@@ -57,6 +57,17 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:14px;padding:12px;bo
 .btns button,.btns a{min-height:42px;padding:0 16px;border-radius:8px;border:1px solid #166534;background:#166534;color:#fff;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btns .ghost{background:#fff;color:#166534}
 .prose p{max-width:760px;color:#2B2F36}
+.taps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.taps button{min-height:40px;padding:0 12px;border:1px solid #C9CBC6;border-radius:999px;background:#fff;font:inherit;font-size:14px;cursor:pointer}
+.taps button:hover{border-color:#DC2626;color:#991B1B}
+.taps button:disabled{opacity:.5;cursor:default}
+.crowd{background:#F7F7F4;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+.crowd.hot{background:#FEF2F2}
+.count{font-family:'IBM Plex Mono',monospace;font-weight:500}
+.top{list-style:none;padding:0;margin:8px 0 0}
+.top li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #F0F0EC;font-size:15px}
+.top li:first-child{border-top:0}
+.top button{font:inherit;background:none;border:0;padding:0;color:#166534;cursor:pointer;text-decoration:underline}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:13px;color:#4A4F57}
 @media (max-width:600px){h1{font-size:27px}.row{grid-template-columns:1fr}}
 </style>
@@ -71,6 +82,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:1
 <div class="countries" id="countries" role="group" aria-label="Country"></div>
 
 <div id="verdict" class="verdict v-unknown" aria-live="polite"><h2>Checking…</h2><p>Loading live status.</p></div>
+
+<section id="crowdSec" hidden>
+<div class="card" style="margin-bottom:18px"><strong>What people are reporting</strong> <span class="small">(last hour)</span><div id="crowdTop"></div></div>
+</section>
 
 <label class="big" for="bank">Your bank or app</label>
 <input id="bank" type="search" placeholder="e.g. GTBank, OPay, Moniepoint, M-Pesa" autocomplete="off" list="banklist">
@@ -116,6 +131,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:1
 <section class="prose">
 <h2 class="sec">How this works</h2>
 <p>Every minute or so, the site reads the public status pages of Mono, Paystack, Flutterwave, Kuda and Paga. None of them is your bank, except Kuda reporting on itself, so each signal says where it comes from. Mono tracks whether it can log in to each bank's app and online banking, which is a good early sign that a bank's app is down, but not proof that its transfers are failing. Paystack, Flutterwave, Paga and Kuda report on sending money to banks in each country.</p>
+<p><strong>Reports from people.</strong> Anyone can tap to report that a bank's transfers, app, USSD, card or ATM isn't working. We count reports per bank in 5-minute windows and show the last hour. Nothing personal is stored: no name, no number, no IP address. To stop one person flooding the count, a scrambled code made from your connection is kept for 30 minutes and changes every day, so each person counts once per bank per half hour. When people at three or more different banks report failed transfers within half an hour, that's shown as a sign the national system is the problem.</p>
 <p>When two or more of them report transfer trouble in the same country at the same time, the problem is very likely the shared transfer system (NIBSS in Nigeria, GhIPSS in Ghana), not your bank. One report on its own may just be that company.</p>
 <p>Some companies leave old incidents open for months. Anything not updated in 7 days is shown as old and doesn't count. "No problems reported" means none of these companies has flagged one. It doesn't guarantee your bank is fine, because a problem might not have been reported yet.</p>
 <p>The reversal times come from the Central Bank of Nigeria: failed transfers within 24 hours (CBN circular on instant interbank transfers), failed ATM withdrawals instantly or within 24 hours at your own bank and within 48 hours at another bank, and failed POS or online payments within 72 hours (CBN revised timelines, 2020). If your bank doesn't acknowledge your complaint within 3 days or resolve it within 2 weeks, you can escalate to the CBN Consumer Protection Department at <a href="mailto:cpd@cbn.gov.ng">cpd@cbn.gov.ng</a>, with proof that you complained to the bank first.</p>
@@ -135,6 +151,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:1
   const ALIAS = {"GTBank": ["gtco", "guaranty", "gtb"], "UBA": ["unitedbank"], "Wema Bank (ALAT)": ["alat", "wema"], "MTN MoMo": ["momo", "mtn"],
     "M-Pesa": ["mpesa", "safaricom"], "Stanbic IBTC": ["stanbic"], "First Bank": ["firstbank", "fbn"], "OPay": ["opay"], "PiggyVest": ["piggy"], "AirtelTigo Money": ["airteltigo", "tigo"]};
   const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  let REPORTS = null;
+  const KIND = {transfer: "Transfer failed", app: "App or login not working", ussd: "USSD not working", card: "Card or POS failed", atm: "ATM problem"};
+  const remembered = k => { try { return Number(localStorage.getItem(k) || 0) > Date.now(); } catch { return false; } };
+  const remember = k => { try { localStorage.setItem(k, String(Date.now() + 30 * 60000)); } catch {} };
   let DATA = null, CC = new URLSearchParams(location.search).get("c") || "NG";
 
   function verdict(c) {
@@ -154,6 +174,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:1
     } else {
       cls = "v-unknown"; h = `No national transfer data for ${c.name}`; p = "Check your bank below.";
     }
+    if (REPORTS && REPORTS.widespread_transfer_failures) {
+      if (cls === "v-ok") { cls = "v-warn"; h = `People across ${c.name} are reporting failed transfers`; }
+      p += ` <strong>In the last ${REPORTS.recent_min} minutes, people at ${REPORTS.spread_banks.length} different banks (${esc(andList(REPORTS.spread_banks.slice(0, 4)))}) reported failed transfers here, which also points to the national system rather than one bank.</strong>`;
+    }
     el.className = "verdict " + cls;
     el.innerHTML = `<h2>${esc(h)}</h2><p>${p}</p>`;
   }
@@ -167,11 +191,35 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:1
         : strong ? `${esc(b.name)} is reporting problems right now. It's likely them, not you.`
         : `Mono reports trouble connecting to ${esc(b.name)}'s app or online banking. That often means the app or login is having problems, but transfers may still go through.`)
       : (c.rail_status === "major" ? `${esc(b.name)} itself looks fine. The trouble is the national transfer system.` : `No problems reported for ${esc(b.name)}. If something failed, it may be the receiving bank, or a problem nobody has reported yet.`);
+    const cr = crowdFor(b.name);
+    const crowd = cr ? `<div class="crowd${cr.recent >= REPORTS.threshold ? " hot" : ""}"><span class="count">${cr.last_hour}</span> ${cr.last_hour === 1 ? "person" : "people"} reported a problem with ${esc(b.name)} in the last hour (<span class="count">${cr.recent}</span> in the last ${REPORTS.recent_min} min). Most said: ${esc(KIND[Object.entries(cr.kinds).sort((x, y) => y[1] - x[1])[0][0]])}.</div>`
+      : (REPORTS && REPORTS.enabled ? `<div class="crowd">No one has reported a problem with ${esc(b.name)} here in the last hour.</div>` : "");
+    const key = `rep:${CC}:${b.name}`;
+    const taps = REPORTS && REPORTS.enabled ? `<div style="margin-top:10px;font-size:14px;font-weight:500">Having trouble with ${esc(b.name)}? Tap what's failing:</div>
+      <div class="taps" data-bank="${esc(b.name)}">${Object.entries(KIND).map(([k, t]) => `<button data-kind="${k}"${remembered(key) ? " disabled" : ""}>${t}</button>`).join("")}</div>
+      <div class="small tapmsg" aria-live="polite">${remembered(key) ? "Thanks, your report is counted. You can report this bank again in 30 minutes." : ""}</div>` : "";
+    if (b.feedless) return `<div class="card"><h3>${esc(b.name)}</h3><p style="margin:0">None of the companies we watch publishes a status for ${esc(b.name)}${REPORTS && REPORTS.enabled ? ", so reports from people are the only signal here" : ""}.${c.rail_status === "major" ? " The national transfer system is having trouble right now, which affects every bank." : ""}</p>${crowd}${taps}</div>`;
     return `<div class="card"><h3><span class="dot d-${b.status}" style="display:inline-block;margin:0 8px 2px 0"></span>${esc(b.name)}: ${WORD[b.status]}</h3>
       <p style="margin:0 0 8px">${line}</p>
-      ${b.signals.map(s => `<div class="sig"><span class="dot d-${s.status}"></span><div><strong>${WORD[s.status]}</strong> · ${esc(s.what)} <span class="small">(${esc(s.source)}${s.official ? ", the bank's own status page" : ""})</span></div></div>`).join("")}
+      ${sigList(b.signals)}
       ${fresh.map(i => `<div class="sig"><span class="dot d-${i.impact === "critical" || i.impact === "major" ? "major" : "degraded"}"></span><div><strong>${esc(i.title)}</strong> <span class="small">· ${esc(i.source)} · updated ${ago(i.updated)}</span>${i.note ? `<br><span class="small">${esc(i.note)}</span>` : ""}</div></div>`).join("")}
+      ${crowd}${taps}
     </div>`;
+  }
+
+  function sigRow(s) { return `<div class="sig"><span class="dot d-${s.status}"></span><div><strong>${WORD[s.status]}</strong> · ${esc(s.what)} <span class="small">(${esc(s.source)}${s.official ? ", the bank's own status page" : ""})</span></div></div>`; }
+  function sigList(sigs) {
+    if (sigs.length <= 4) return sigs.map(sigRow).join("");
+    const bad = sigs.filter(s => RANK[s.status] >= 1), good = sigs.filter(s => RANK[s.status] < 1);
+    const srcs = [...new Set(good.map(s => s.source))].join(", ");
+    return bad.map(sigRow).join("") + (good.length ? `<details><summary>${bad.length ? "The other " : "All "}${good.length} checks working (${esc(srcs)})</summary>${good.map(sigRow).join("")}</details>` : "");
+  }
+  function crowdFor(name) { return REPORTS && REPORTS.enabled && (REPORTS.banks || []).find(e => e.bank === name) || null; }
+  function allBanks(c) {
+    const feed = c.banks.map(b => b.name);
+    const extra = (REPORTS && (REPORTS.banks_allowed || (REPORTS.enabled ? [] : REPORTS.banks)) || []).filter(n => !feed.includes(n))
+      .map(n => ({name: n, status: "unknown", signals: [], feedless: true}));
+    return c.banks.concat(extra);
   }
 
   function renderBank() {
@@ -179,18 +227,21 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:1
     if (!q) { $("bankres").innerHTML = ""; return; }
     const compact = x => x.toLowerCase().replace(/[^a-z0-9]/g, "");
     const cq = compact(q), alias = Object.entries(ALIAS).filter(([, a]) => a.some(w => cq.includes(w))).map(([n]) => n);
-    const hits = c.banks.filter(b => compact(b.name).includes(cq) || cq.includes(compact(b.name).slice(0, 5)) || alias.includes(b.name));
+    const hits = allBanks(c).filter(b => compact(b.name).includes(cq) || cq.includes(compact(b.name).slice(0, 5)) || alias.includes(b.name));
     $("bankres").innerHTML = hits.length ? hits.slice(0, 3).map(b => bankCard(b, c)).join("")
       : `<div class="card"><p style="margin:0">We don't have a status feed that covers “${esc($("bank").value.trim())}” in ${esc(c.name)} yet. The national transfer status above still applies.</p></div>`;
+    $("bankres").querySelectorAll(".taps button").forEach(btn => btn.addEventListener("click", () => report(btn)));
   }
 
   function render() {
     const c = DATA.countries[CC];
     document.querySelectorAll("#countries button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === CC));
     verdict(c);
-    $("banklist").innerHTML = c.banks.map(b => `<option value="${esc(b.name)}">`).join("");
-    const sorted = [...c.banks].sort((a, b) => (RANK[b.status] - RANK[a.status]) || a.name.localeCompare(b.name));
-    $("grid").innerHTML = sorted.length ? sorted.map(b => `<button class="bank" data-n="${esc(b.name)}"><span class="dot d-${b.status}"></span>${esc(b.name)}<span class="st">${WORD[b.status]}</span></button>`).join("") : '<p class="small">No bank-level feeds for this country yet.</p>';
+    const every = allBanks(c);
+    $("banklist").innerHTML = every.map(b => `<option value="${esc(b.name)}">`).join("");
+    const heat = b => (crowdFor(b.name) || {}).recent || 0;
+    const sorted = [...every].sort((a, b) => (RANK[b.status] - RANK[a.status]) || (heat(b) - heat(a)) || a.name.localeCompare(b.name));
+    $("grid").innerHTML = sorted.length ? sorted.map(b => `<button class="bank" data-n="${esc(b.name)}"><span class="dot d-${b.status}"></span>${esc(b.name)}<span class="st">${b.feedless ? (heat(b) ? heat(b) + " reports" : "Reports only") : WORD[b.status]}</span></button>`).join("") : '<p class="small">No bank-level feeds for this country yet.</p>';
     $("grid").querySelectorAll(".bank").forEach(btn => btn.addEventListener("click", () => { $("bank").value = btn.dataset.n; renderBank(); $("bank").scrollIntoView({behavior: "smooth", block: "center"}); }));
     $("allbanks").hidden = !sorted.length;
     const fresh = c.incidents.filter(i => !i.stale), old = c.incidents.filter(i => i.stale);
@@ -198,18 +249,52 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:1
       <strong>${i.url ? `<a href="${esc(i.url)}" rel="noopener" target="_blank">${esc(i.title)}</a>` : esc(i.title)}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ""}</div>`;
     $("incidents").innerHTML = (fresh.length ? fresh.map(inc).join("") : `<p>None of the companies we watch has an open, recent incident in ${esc(c.name)}.</p>`) +
       (old.length ? `<details><summary>Old incidents left open (${old.length}, not updated in ${DATA.stale_days}+ days, not counted)</summary>${old.map(inc).join("")}</details>` : "");
+    $("crowdSec").hidden = !(REPORTS && REPORTS.enabled);
+    if (REPORTS && REPORTS.enabled) {
+      const top = (REPORTS.banks || []).slice(0, 6);
+      $("crowdTop").innerHTML = top.length ? `<ul class="top">${top.map(e => `<li><button data-n="${esc(e.bank)}">${esc(e.bank)}</button><span><span class="count">${e.last_hour}</span> ${e.last_hour === 1 ? "report" : "reports"}${e.recent ? ` · ${e.recent} in last ${REPORTS.recent_min} min` : ""}</span></li>`).join("")}</ul>`
+        : `<p class="small" style="margin:6px 0 0">No problem reports in ${esc(c.name)} in the last hour. Find your bank below and tap if something's failing.</p>`;
+      $("crowdTop").querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { $("bank").value = btn.dataset.n; renderBank(); $("bank").scrollIntoView({behavior: "smooth", block: "center"}); }));
+    }
     $("helperSec").hidden = CC !== "NG";
     renderBank();
     const p = new URLSearchParams(location.search); p.set("c", CC); history.replaceState(null, "", "?" + p);
   }
 
+  function loadReports() {
+    return fetch("/api/reports?c=" + CC).then(r => r.json()).then(d => { REPORTS = d; }).catch(() => { REPORTS = null; });
+  }
+
+  function report(btn) {
+    const box = btn.closest(".taps"), bank = box.dataset.bank, msg = box.nextElementSibling;
+    box.querySelectorAll("button").forEach(b => b.disabled = true);
+    fetch("/api/report", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({country: CC, bank, kind: btn.dataset.kind})})
+      .then(r => r.json().then(j => [r.status, j]))
+      .then(([code, j]) => {
+        if (code === 200 || code === 409) {
+          remember(`rep:${CC}:${bank}`);
+          msg.textContent = code === 200 ? "Thanks, your report is counted. Others checking this bank will see it." : j.error;
+          if (code === 200 && REPORTS && REPORTS.enabled) {
+            // show your own report straight away; the shared count is cached at the edge for a few seconds
+            let e = REPORTS.banks.find(x => x.bank === bank);
+            if (!e) REPORTS.banks.push(e = {bank, last_hour: 0, recent: 0, recent_transfer: 0, kinds: {}});
+            e.last_hour++; e.recent++; e.kinds[btn.dataset.kind] = (e.kinds[btn.dataset.kind] || 0) + 1;
+            if (btn.dataset.kind === "transfer") e.recent_transfer++;
+            REPORTS.banks.sort((x, y) => y.recent - x.recent || y.last_hour - x.last_hour);
+          }
+          render();
+        } else { msg.textContent = j.error || "Couldn't send that. Try again."; box.querySelectorAll("button").forEach(b => b.disabled = false); }
+      })
+      .catch(() => { msg.textContent = "Couldn't send that. Check your connection."; box.querySelectorAll("button").forEach(b => b.disabled = false); });
+  }
+
   function load() {
-    return fetch("/api/status").then(r => r.json()).then(d => {
+    return Promise.all([fetch("/api/status").then(r => r.json()), loadReports()]).then(([d]) => {
       if (d.error) throw new Error(d.error);
       DATA = d;
       if (!DATA.countries[CC]) CC = "NG";
       $("countries").innerHTML = Object.values(DATA.countries).map(c => `<button data-c="${c.code}">${esc(c.name)}</button>`).join("");
-      $("countries").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { CC = b.dataset.c; render(); }));
+      $("countries").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { CC = b.dataset.c; loadReports().then(render); }));
       render();
       const down = DATA.sources.filter(s => !s.ok).map(s => s.name);
       $("checked").textContent = `Checked ${when(DATA.generated)}.${down.length ? ` Couldn't reach: ${down.join(", ")}.` : ""}`;
