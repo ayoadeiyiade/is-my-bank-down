@@ -2,140 +2,249 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is my bank down? · Nigeria, Ghana, Kenya, South Africa</title>
-<meta name="description" content="Transfer failed? See in seconds whether it's your bank, your app or the national transfer system, from live status pages of African payment companies. Plus the CBN reversal rules and a ready complaint letter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is my bank down? Live bank and transfer status for Nigeria, Ghana, Kenya, South Africa</title>
+<meta name="description" content="Transfer failed? See in seconds whether it's your bank, your app or the national transfer system, from live status pages and people's reports. Plus the CBN reversal rules and a ready complaint letter.">
 <meta property="og:title" content="Is my bank down?">
 <meta property="og:description" content="Is it your bank, or is it NIBSS? Live bank and transfer status for Nigeria, Ghana, Kenya and South Africa.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23166534'/%3E%3Cpath d='M7 13h18M9 13v9M14 13v9M18 13v9M23 13v9M6 24h20M16 6l10 5H6z' stroke='%23fff' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#EEF2FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234B2EF0'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3Cg stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M16 4v5M16 23v5M4 16h5M23 16h5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
+:root{
+  --ink:#0D1A45; --ink-2:#3A4573; --mute:#6B7499; --paper:#EEF2FF; --white:#FFFFFF; --line:#D7DEF5;
+  --violet:#4B2EF0; --violet-soft:#E4DEFF;
+  --ok:#00A86B; --ok-bg:#D9F6E9; --warn:#E89400; --warn-bg:#FFEFC7; --bad:#E5212F; --bad-bg:#FFE1E3; --none:#A6AECB;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:#FAFAF8;color:#16181C;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.55}
-a{color:#166534}
-:focus-visible{outline:2px solid #166534;outline-offset:2px}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px 64px}
-header{padding:34px 0 6px}
-h1{margin:0 0 8px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
-.lede{margin:0;color:#3A3F47;font-size:17px;max-width:660px}
-.countries{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
-.countries button{min-height:40px;padding:0 14px;border:1px solid #C9CBC6;border-radius:999px;background:#fff;font:inherit;cursor:pointer}
-.countries button[aria-pressed=true]{background:#16181C;color:#fff;border-color:#16181C}
-.verdict{border-radius:12px;padding:16px 18px;margin:0 0 18px;border:1px solid}
-.verdict h2{margin:0 0 4px;font-size:19px}
-.verdict p{margin:0;font-size:15px;color:#2B2F36}
-.v-ok{background:#F1F8F3;border-color:#CFE3D5}.v-warn{background:#FFF8EB;border-color:#F1DDB4}.v-bad{background:#FEF2F2;border-color:#F5C2C2}.v-unknown{background:#F4F4F1;border-color:#E2E3DF}
-label.big{display:block;font-weight:600;margin:6px 0 6px}
-input[type=search],input[type=text],input[type=datetime-local],select{min-height:46px;padding:0 12px;border:1px solid #C9CBC6;border-radius:8px;background:#fff;font:inherit;width:100%}
-.bankres{margin:12px 0 0}
-.card{background:#fff;border:1px solid #E2E3DF;border-radius:10px;padding:14px 16px;margin-bottom:12px}
-.card h3{margin:0 0 6px;font-size:18px}
-.sig{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:6px 0;border-top:1px solid #F0F0EC}
-.sig:first-of-type{border-top:0}
-.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
-.d-operational{background:#16A34A}.d-degraded,.d-maintenance{background:#D97706}.d-partial{background:#EA580C}.d-major{background:#DC2626}.d-unknown{background:#9CA3AF}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}
-.bank{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #E2E3DF;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;text-align:left;cursor:pointer;min-height:44px;color:inherit}
-.bank:hover{border-color:#9CA3AF}
-.bank .st{margin-left:auto;font-size:12px;color:#4A4F57}
-h2.sec{font-size:22px;margin:38px 0 10px}
-.inc{font-size:14px}
-.inc .meta{color:#4A4F57;font-size:13px}
-.inc p{margin:6px 0 0;color:#2B2F36}
-details summary{cursor:pointer;color:#166534;min-height:36px;display:flex;align-items:center}
-.small{font-size:13px;color:#4A4F57}
-.helper{background:#fff;border:1px solid #E2E3DF;border-radius:12px;padding:18px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.row label{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
-.deadline{border-radius:10px;padding:12px 14px;margin:14px 0;font-size:15px}
-textarea{width:100%;min-height:260px;font:inherit;font-size:14px;padding:12px;border:1px solid #C9CBC6;border-radius:8px;background:#FCFCFA}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
-.btns button,.btns a{min-height:42px;padding:0 16px;border-radius:8px;border:1px solid #166534;background:#166534;color:#fff;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btns .ghost{background:#fff;color:#166534}
-.prose p{max-width:760px;color:#2B2F36}
-.taps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.taps button{min-height:40px;padding:0 12px;border:1px solid #C9CBC6;border-radius:999px;background:#fff;font:inherit;font-size:14px;cursor:pointer}
-.taps button:hover{border-color:#DC2626;color:#991B1B}
-.taps button:disabled{opacity:.5;cursor:default}
-.crowd{background:#F7F7F4;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
-.crowd.hot{background:#FEF2F2}
-.count{font-family:'IBM Plex Mono',monospace;font-weight:500}
-.top{list-style:none;padding:0;margin:8px 0 0}
-.top li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #F0F0EC;font-size:15px}
-.top li:first-child{border-top:0}
-.top button{font:inherit;background:none;border:0;padding:0;color:#166534;cursor:pointer;text-decoration:underline}
-footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:13px;color:#4A4F57}
-@media (max-width:600px){h1{font-size:27px}.row{grid-template-columns:1fr}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:17px;line-height:1.5;font-variation-settings:"wdth" 100;font-feature-settings:"tnum" 1}
+a{color:var(--violet)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.mark svg{flex:none}
+.cc{display:flex;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:3px}
+.cc button{border:0;background:none;border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer;font-size:15px;color:var(--ink-2)}
+.cc button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* slides */
+.stage{position:relative;overflow-x:clip}
+.screen[hidden]{display:none}
+
+/* home hero */
+.hero{border-radius:28px;padding:18px 18px 22px;display:grid;grid-template-columns:1fr;gap:4px;transition:background .5s var(--ease)}
+.hero.ok{background:var(--ok-bg)}.hero.warn{background:var(--warn-bg)}.hero.bad{background:var(--bad-bg)}.hero.unknown{background:#E3E7F5}
+.map{width:100%;max-width:520px;margin:0 auto;display:block;touch-action:manipulation}
+.map text{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.node{cursor:pointer}
+.node:hover rect,.node:focus-visible rect{stroke:var(--violet);stroke-width:2.5}
+.node:focus{outline:none}
+.say h1{font-size:clamp(34px,7.6vw,60px);line-height:1;letter-spacing:-.035em;font-weight:780;margin:6px 0 12px;font-variation-settings:"wdth" 88;text-wrap:balance}
+.say p{margin:0 0 10px;font-size:18px;color:var(--ink-2);max-width:34em}
+.say .who{font-size:15px;color:var(--mute)}
+.flag{display:inline-flex;align-items:center;gap:8px;margin:6px 0 10px;border:0;background:var(--white);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:16px;text-align:left}
+.flag b{color:var(--bad)}
+@media (min-width:860px){
+  .hero{grid-template-columns:1.05fr 1fr;align-items:center;padding:28px 32px;gap:28px}
+  .say{order:2}
+}
+
+/* find */
+.find{margin:28px 0 8px}
+.find label{display:block;font-size:22px;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
+.field{position:relative}
+.field input{width:100%;min-height:58px;border:2px solid var(--ink);border-radius:16px;background:var(--white);padding:0 18px;font:inherit;font-size:19px;color:var(--ink)}
+.field input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--violet-soft)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--white);border:1px solid var(--line);border-radius:16px;padding:6px;z-index:5;box-shadow:0 18px 40px -18px rgba(13,26,69,.35);max-height:320px;overflow:auto}
+.sugg button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;border:0;background:none;padding:12px 12px;border-radius:10px;cursor:pointer;font-size:17px;text-align:left}
+.sugg button:hover,.sugg button[aria-selected=true]{background:var(--paper)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:9px 14px;min-height:42px;cursor:pointer;font-size:15px;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.s-operational{background:var(--ok)}.s-degraded,.s-maintenance,.s-partial{background:var(--warn)}.s-major{background:var(--bad)}.s-unknown{background:var(--none)}
+
+/* two big doors */
+.doors{display:grid;grid-template-columns:1fr;gap:12px;margin:26px 0}
+.door{border:0;text-align:left;cursor:pointer;border-radius:22px;padding:20px 22px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.door strong{font-size:23px;line-height:1.1;letter-spacing:-.02em;font-weight:720}
+.door span{font-size:15px}
+.door.money{background:var(--violet);color:#fff}
+.door.crowd{background:var(--white);border:1px solid var(--line)}
+.door.crowd .big{font-size:44px;font-weight:780;letter-spacing:-.03em;line-height:1}
+@media (min-width:700px){.doors{grid-template-columns:1.3fr 1fr}}
+
+/* lists on home */
+h2{font-size:26px;letter-spacing:-.02em;line-height:1.15;margin:40px 0 12px;font-weight:720}
+.feed{display:grid;gap:10px}
+.inc{background:var(--white);border-radius:16px;padding:14px 16px;border-left:5px solid var(--warn)}
+.inc.major{border-left-color:var(--bad)}
+.inc .when{font-size:14px;color:var(--mute)}
+.inc strong{display:block;font-size:17px;margin:2px 0 4px}
+.inc p{margin:0;font-size:15px;color:var(--ink-2)}
+details.old{margin-top:8px}
+details summary{cursor:pointer;color:var(--violet);min-height:40px;display:flex;align-items:center;font-size:16px}
+.how p{max-width:40em;color:var(--ink-2)}
+
+/* bank screen */
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font-size:16px;color:var(--violet);padding:8px 0;min-height:44px}
+.bankhead{border-radius:28px;padding:22px;margin-top:6px}
+.bankhead h1{font-size:clamp(36px,8vw,64px);line-height:.98;letter-spacing:-.035em;font-weight:780;margin:0 0 10px;font-variation-settings:"wdth" 85}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--white);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600}
+.bankhead p{font-size:18px;color:var(--ink-2);margin:12px 0 0;max-width:34em}
+.taps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.tap{border:2px solid var(--ink);background:var(--white);border-radius:18px;min-height:76px;padding:12px 14px;text-align:left;font-size:17px;font-weight:600;cursor:pointer;line-height:1.2;transition:background .15s,transform .15s var(--ease)}
+.tap:hover{background:var(--violet-soft)}
+.tap:active{transform:scale(.97)}
+.tap:disabled{opacity:.45;cursor:default;transform:none;background:var(--white)}
+.tap.sent{background:var(--ink);color:#fff;opacity:1}
+.tap:last-child:nth-child(odd){grid-column:1/-1}
+.tapnote{font-size:15px;color:var(--ink-2);min-height:24px}
+.count{display:flex;align-items:baseline;gap:12px;margin:8px 0}
+.count .n{font-size:56px;font-weight:780;letter-spacing:-.04em;line-height:1}
+.count .l{font-size:16px;color:var(--ink-2)}
+.sigs{background:var(--white);border-radius:18px;padding:6px 16px}
+.sig{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.sig:first-child{border-top:0}
+.sig .dot{margin-top:7px}
+.sig small{display:block;color:var(--mute);font-size:14px}
+
+/* help flow */
+.steps{display:flex;gap:6px;margin:10px 0 18px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--violet)}
+.q{font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:760;margin:0 0 18px;font-variation-settings:"wdth" 90}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--ink);background:var(--white);border-radius:18px;padding:16px 18px;text-align:left;cursor:pointer;font-size:19px;font-weight:600;min-height:64px}
+.opt small{display:block;font-weight:400;font-size:15px;color:var(--ink-2);margin-top:2px}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt[aria-pressed=true] small{color:#C9CFEA}
+.form{display:grid;gap:14px}
+.form label{font-size:15px;font-weight:600;display:block;margin-bottom:6px}
+.form input{width:100%;min-height:52px;border:1.5px solid var(--ink-2);border-radius:12px;background:var(--white);padding:0 14px;font:inherit;font-size:17px}
+.form input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px var(--violet-soft)}
+.two{display:grid;gap:14px}
+@media (min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.next{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.go{border:0;background:var(--violet);color:#fff;border-radius:14px;min-height:54px;padding:0 24px;font-size:18px;font-weight:650;cursor:pointer}
+.ghost{border:2px solid var(--ink);background:none;border-radius:14px;min-height:54px;padding:0 20px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.due{border-radius:20px;padding:18px 20px;margin:0 0 18px}
+.due strong{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}
+.due.late{background:var(--bad-bg)}.due.wait{background:var(--warn-bg)}.due.unset{background:#E3E7F5}
+textarea{width:100%;min-height:280px;font:inherit;font-size:15px;line-height:1.5;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink)}
+.letter h3{font-size:21px;margin:22px 0 4px;letter-spacing:-.01em}
+.letter p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>Is it my bank, or is it the network?</h1>
-<p class="lede">Transfer failed or app not loading? This checks the live status pages of African payment companies to show whether your bank or app is having trouble, or the whole country's transfer system.</p>
-</header>
+<div class="bar">
+  <a class="mark" href="#" id="home-link" aria-label="Is my bank down? Home">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4B2EF0"/><circle cx="16" cy="16" r="5" fill="#fff"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M16 4v5M16 23v5M4 16h5M23 16h5"/></g></svg>
+    Is my bank down?
+  </a>
+  <div class="cc" id="cc" role="group" aria-label="Country"></div>
+</div>
 
-<div class="countries" id="countries" role="group" aria-label="Country"></div>
+<div class="stage" id="stage">
 
-<div id="verdict" class="verdict v-unknown" aria-live="polite"><h2>Checking…</h2><p>Loading live status.</p></div>
+<!-- HOME -->
+<section class="screen" id="s-home" aria-label="Status">
+  <div class="hero unknown" id="hero">
+    <svg class="map" id="map" viewBox="0 0 420 360" role="img" aria-label="Map of the national transfer system and banks"></svg>
+    <div class="say" id="say" aria-live="polite"><h1>Checking the network…</h1><p>Reading live status pages.</p></div>
+  </div>
 
-<section id="crowdSec" hidden>
-<div class="card" style="margin-bottom:18px"><strong>What people are reporting</strong> <span class="small">(last hour)</span><div id="crowdTop"></div></div>
+  <div class="find">
+    <label for="q">Which bank or app are you using?</label>
+    <div class="field">
+      <input id="q" type="search" autocomplete="off" placeholder="GTBank, OPay, Moniepoint…" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+      <div class="sugg" id="sugg" role="listbox" hidden></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="doors">
+    <button class="door money" id="open-help"><strong>Debited, but the money never arrived?</strong><span>See when your bank must reverse it, and get the complaint letter written for you.</span></button>
+    <button class="door crowd" id="open-crowd" hidden><span class="big" id="crowd-n">0</span><span id="crowd-l">people reported a bank problem here in the last hour</span></button>
+  </div>
+
+  <section id="inc-sec">
+    <h2>What the payment companies are saying</h2>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <section class="how">
+    <h2>How this works</h2>
+    <p>Every minute or so we read the public status pages of Mono, Paystack, Flutterwave, Kuda and Paga. They aren't your bank (except Kuda reporting on itself), so every signal says where it came from. Mono checks whether it can log in to each bank's app and online banking, a good early sign the app is down but not proof that transfers fail. Paystack, Flutterwave, Paga and Kuda report on sending money to banks.</p>
+    <p>When two or more of them report transfer trouble in one country at the same time, it's very likely the shared switch (NIBSS in Nigeria, GhIPSS in Ghana), not your bank. Old incidents nobody has updated in 7 days are set aside.</p>
+    <p>Anyone can tap to report a problem. We store no name, number or IP address. To stop one person flooding the count, a scrambled code made from your connection is kept for 30 minutes and changes daily, so each person counts once per bank per half hour. When people at three or more banks report failed transfers within 30 minutes, we say it points to the network.</p>
+    <p>"No problems reported" doesn't guarantee your bank is fine. A problem may not have been reported yet.</p>
+  </section>
 </section>
 
-<label class="big" for="bank">Your bank or app</label>
-<input id="bank" type="search" placeholder="e.g. GTBank, OPay, Moniepoint, M-Pesa" autocomplete="off" list="banklist">
-<datalist id="banklist"></datalist>
-<div id="bankres" class="bankres" aria-live="polite"></div>
-<details id="allbanks"><summary>See every bank and app we track</summary><div class="grid" id="grid"></div></details>
-
-<section id="incSec">
-<h2 class="sec">Reported problems right now</h2>
-<div id="incidents"></div>
+<!-- BANK -->
+<section class="screen" id="s-bank" hidden aria-label="Bank status">
+  <button class="back" data-back><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>All banks</button>
+  <div id="bank-body"></div>
 </section>
 
-<section id="helperSec">
-<h2 class="sec">Debited, but the money didn't arrive?</h2>
-<div class="helper">
-<p style="margin-top:0">Tell us what happened and we'll show when your bank should have reversed it under Central Bank of Nigeria rules, and write the complaint for you. Nothing you type leaves your phone.</p>
-<div class="row">
-<div><label for="htype">What failed</label>
-<select id="htype">
-<option value="transfer">Bank transfer or app transfer</option>
-<option value="atm_own">ATM withdrawal at my own bank's ATM</option>
-<option value="atm_other">ATM withdrawal at another bank's ATM</option>
-<option value="pos">POS or online card payment</option>
-</select></div>
-<div><label for="hwhen">When it happened</label><input id="hwhen" type="datetime-local"></div>
-</div>
-<div class="row">
-<div><label for="hamount">Amount (₦)</label><input id="hamount" type="text" inputmode="decimal" placeholder="e.g. 25,000"></div>
-<div><label for="hbank">Your bank or app</label><input id="hbank" type="text" placeholder="e.g. Access Bank"></div>
-</div>
-<div class="row">
-<div><label for="href">Transaction reference (from your alert or receipt)</label><input id="href" type="text" placeholder="optional"></div>
-<div><label for="hto">Sent to (name and bank)</label><input id="hto" type="text" placeholder="optional, for transfers"></div>
-</div>
-<div class="row">
-<div><label for="hname">Your full name</label><input id="hname" type="text" autocomplete="name"></div>
-<div><label for="hacct">Your account number</label><input id="hacct" type="text" inputmode="numeric" placeholder="for the letter only"></div>
-</div>
-<div id="hout"></div>
-</div>
+<!-- HELP -->
+<section class="screen" id="s-help" hidden aria-label="Failed transaction help">
+  <button class="back" data-back><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to status</button>
+  <div class="steps" id="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="stage" id="hstage">
+    <div class="screen" id="h1">
+      <p class="q">What failed?</p>
+      <div class="opts" id="htype">
+        <button class="opt" data-v="transfer">A transfer<small>Bank app, USSD or fintech transfer</small></button>
+        <button class="opt" data-v="atm_own">ATM, my own bank's machine<small>Debited, no cash came out</small></button>
+        <button class="opt" data-v="atm_other">ATM, another bank's machine<small>Debited, no cash came out</small></button>
+        <button class="opt" data-v="pos">POS or online card payment<small>Debited, but the payment didn't go through</small></button>
+      </div>
+    </div>
+    <div class="screen" id="h2" hidden>
+      <p class="q">When did it happen?</p>
+      <div class="form">
+        <div><label for="hwhen">Date and time on your debit alert</label><input id="hwhen" type="datetime-local"></div>
+      </div>
+      <div class="next"><button class="ghost" id="hnow">It just happened</button><button class="go" data-step="3">Continue</button></div>
+    </div>
+    <div class="screen" id="h3" hidden>
+      <p class="q">A few details for your letter</p>
+      <p style="margin:-6px 0 16px;color:var(--ink-2)">All optional, and none of it leaves your phone. Skip anything you don't have; the letter will show a blank to fill in.</p>
+      <div class="form">
+        <div class="two"><div><label for="hamount">Amount (₦)</label><input id="hamount" inputmode="decimal" placeholder="25,000"></div>
+        <div><label for="hbank">Your bank or app</label><input id="hbank" placeholder="Access Bank"></div></div>
+        <div class="two"><div><label for="href">Reference on your alert</label><input id="href"></div>
+        <div><label for="hto">Sent to (name and bank)</label><input id="hto"></div></div>
+        <div class="two"><div><label for="hname">Your full name</label><input id="hname" autocomplete="name"></div>
+        <div><label for="hacct">Your account number</label><input id="hacct" inputmode="numeric"></div></div>
+      </div>
+      <div class="next"><button class="go" data-step="4">Write my letter</button></div>
+    </div>
+    <div class="screen" id="h4" hidden>
+      <div id="hout"></div>
+      <div class="next"><button class="ghost" data-step="1">Start again</button></div>
+    </div>
+  </div>
 </section>
 
-<section class="prose">
-<h2 class="sec">How this works</h2>
-<p>Every minute or so, the site reads the public status pages of Mono, Paystack, Flutterwave, Kuda and Paga. None of them is your bank, except Kuda reporting on itself, so each signal says where it comes from. Mono tracks whether it can log in to each bank's app and online banking, which is a good early sign that a bank's app is down, but not proof that its transfers are failing. Paystack, Flutterwave, Paga and Kuda report on sending money to banks in each country.</p>
-<p><strong>Reports from people.</strong> Anyone can tap to report that a bank's transfers, app, USSD, card or ATM isn't working. We count reports per bank in 5-minute windows and show the last hour. Nothing personal is stored: no name, no number, no IP address. To stop one person flooding the count, a scrambled code made from your connection is kept for 30 minutes and changes every day, so each person counts once per bank per half hour. When people at three or more different banks report failed transfers within half an hour, that's shown as a sign the national system is the problem.</p>
-<p>When two or more of them report transfer trouble in the same country at the same time, the problem is very likely the shared transfer system (NIBSS in Nigeria, GhIPSS in Ghana), not your bank. One report on its own may just be that company.</p>
-<p>Some companies leave old incidents open for months. Anything not updated in 7 days is shown as old and doesn't count. "No problems reported" means none of these companies has flagged one. It doesn't guarantee your bank is fine, because a problem might not have been reported yet.</p>
-<p>The reversal times come from the Central Bank of Nigeria: failed transfers within 24 hours (CBN circular on instant interbank transfers), failed ATM withdrawals instantly or within 24 hours at your own bank and within 48 hours at another bank, and failed POS or online payments within 72 hours (CBN revised timelines, 2020). If your bank doesn't acknowledge your complaint within 3 days or resolve it within 2 weeks, you can escalate to the CBN Consumer Protection Department at <a href="mailto:cpd@cbn.gov.ng">cpd@cbn.gov.ng</a>, with proof that you complained to the bank first.</p>
-</section>
+</div>
 
 <footer><span id="checked"></span> Built by <a href="https://ayoadeiyiade.vercel.app">Ayoade Victor Iyiade</a>. Open source on <a href="https://github.com/ayoadeiyiade/is-my-bank-down">GitHub</a>. Not affiliated with any bank, payment company or the CBN.</footer>
 </div>
@@ -144,245 +253,367 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid #E2E3DF;font-size:1
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const WORD = {operational: "Working", degraded: "Slow or patchy", partial: "Partly down", major: "Down", maintenance: "Maintenance", unknown: "Unknown"};
+  const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const WORD = {operational: "Working", degraded: "Patchy", partial: "Partly down", major: "Down", maintenance: "Maintenance", unknown: "No live feed"};
   const RANK = {operational: 0, maintenance: 1, degraded: 2, partial: 3, major: 4, unknown: -1};
-  const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
-  const when = iso => new Date(iso).toLocaleString("en-GB", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
-  const ALIAS = {"GTBank": ["gtco", "guaranty", "gtb"], "UBA": ["unitedbank"], "Wema Bank (ALAT)": ["alat", "wema"], "MTN MoMo": ["momo", "mtn"],
-    "M-Pesa": ["mpesa", "safaricom"], "Stanbic IBTC": ["stanbic"], "First Bank": ["firstbank", "fbn"], "OPay": ["opay"], "PiggyVest": ["piggy"], "AirtelTigo Money": ["airteltigo", "tigo"]};
+  const KIND = {transfer: "Transfer failed", app: "App or login won't work", ussd: "USSD not working", card: "Card or POS failed", atm: "ATM problem"};
+  const HUB = {NG: "NIBSS", GH: "GhIPSS", KE: "Pesalink", ZA: "Payments"};
+  const FLAG = {NG: "Nigeria", GH: "Ghana", KE: "Kenya", ZA: "S. Africa"};
+  const POPULAR = {
+    NG: ["GTBank", "Access Bank", "Zenith Bank", "UBA", "First Bank", "OPay", "Moniepoint", "Kuda", "PalmPay", "Wema Bank (ALAT)", "FCMB", "Fidelity Bank"],
+    GH: ["MTN MoMo", "GCB Bank", "Ecobank", "Fidelity Bank", "Stanbic Bank", "Absa Bank", "Telecel Cash", "AirtelTigo Money", "CalBank", "Zenith Bank"],
+    KE: ["M-Pesa", "KCB Bank", "Equity Bank", "Co-operative Bank", "NCBA Bank", "Airtel Money", "Absa Bank", "Stanbic Bank", "Family Bank", "I&M Bank"],
+    ZA: ["Capitec", "FNB", "Standard Bank", "Absa Bank", "Nedbank", "TymeBank", "Discovery Bank", "African Bank"],
+  };
+  const ALIAS = {"GTBank": ["gtco", "guaranty", "gtb"], "UBA": ["unitedbank"], "Wema Bank (ALAT)": ["alat", "wema"], "MTN MoMo": ["momo", "mtn"], "M-Pesa": ["mpesa", "safaricom"], "Stanbic IBTC": ["stanbic"], "First Bank": ["firstbank", "fbn"], "AirtelTigo Money": ["airteltigo", "tigo"]};
   const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-  let REPORTS = null;
-  const KIND = {transfer: "Transfer failed", app: "App or login not working", ussd: "USSD not working", card: "Card or POS failed", atm: "ATM problem"};
+  const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 2 ? "just now" : m < 60 ? `${m} minutes ago` : m < 1440 ? `${Math.round(m / 60)} hours ago` : `${Math.round(m / 1440)} days ago`; };
+  const when = d => new Date(d).toLocaleString("en-GB", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+  const compact = x => String(x).toLowerCase().replace(/[^a-z0-9]/g, "");
   const remembered = k => { try { return Number(localStorage.getItem(k) || 0) > Date.now(); } catch { return false; } };
   const remember = k => { try { localStorage.setItem(k, String(Date.now() + 30 * 60000)); } catch {} };
-  let DATA = null, CC = new URLSearchParams(location.search).get("c") || "NG";
 
-  function verdict(c) {
-    const el = $("verdict");
-    const rail = c.rails.filter(r => RANK[r.status] >= 2);
-    let cls = "v-ok", h, p;
-    if (c.rail_status === "major") {
-      cls = "v-bad"; h = `Transfers across ${c.name} look disrupted`;
-      p = `${andList(c.rail_reporters)} report trouble sending money right now: ${rail.map(r => esc(r.what)).join("; ")}. If your transfer failed, it's most likely ${esc(c.rail)}, not your bank. Wait, and don't resend the same transfer.`;
-    } else if (c.rail_status === "degraded") {
-      cls = "v-warn"; h = `One company reports transfer problems in ${c.name}`;
-      p = `${esc(c.rail_reporters[0])} reports: ${rail.map(r => esc(r.what)).join("; ")}. Others look normal, so it may only affect ${esc(c.rail_reporters[0])}.`;
-    } else if (c.rail_status === "operational") {
-      h = `Transfers across ${c.name} look normal`;
-      const srcs = [...new Set(c.rails.map(r => r.source))];
-      p = `${andList(srcs)} ${srcs.length > 1 ? "report" : "reports"} no problems sending money. Check your bank below.`;
-    } else {
-      cls = "v-unknown"; h = `No national transfer data for ${c.name}`; p = "Check your bank below.";
-    }
-    if (REPORTS && REPORTS.widespread_transfer_failures) {
-      if (cls === "v-ok") { cls = "v-warn"; h = `People across ${c.name} are reporting failed transfers`; }
-      p += ` <strong>In the last ${REPORTS.recent_min} minutes, people at ${REPORTS.spread_banks.length} different banks (${esc(andList(REPORTS.spread_banks.slice(0, 4)))}) reported failed transfers here, which also points to the national system rather than one bank.</strong>`;
-    }
-    el.className = "verdict " + cls;
-    el.innerHTML = `<h2>${esc(h)}</h2><p>${p}</p>`;
-  }
+  let DATA = null, REPORTS = null, CC = new URLSearchParams(location.search).get("c") || "NG", current = "s-home", BANK = null;
 
-  function bankCard(b, c) {
-    const fresh = c.incidents.filter(i => !i.stale && (i.banks || []).includes(b.name));
-    const bad = RANK[b.status] >= 2;
-    const strong = b.signals.some(s => s.official && RANK[s.status] >= 2) || fresh.some(i => i.source !== "Mono");
-    const line = bad
-      ? (c.rail_status === "major" ? `${esc(b.name)} has problems, and so does the national transfer system.`
-        : strong ? `${esc(b.name)} is reporting problems right now. It's likely them, not you.`
-        : `Mono reports trouble connecting to ${esc(b.name)}'s app or online banking. That often means the app or login is having problems, but transfers may still go through.`)
-      : (c.rail_status === "major" ? `${esc(b.name)} itself looks fine. The trouble is the national transfer system.` : `No problems reported for ${esc(b.name)}. If something failed, it may be the receiving bank, or a problem nobody has reported yet.`);
-    const cr = crowdFor(b.name);
-    const crowd = cr ? `<div class="crowd${cr.recent >= REPORTS.threshold ? " hot" : ""}"><span class="count">${cr.last_hour}</span> ${cr.last_hour === 1 ? "person" : "people"} reported a problem with ${esc(b.name)} in the last hour (<span class="count">${cr.recent}</span> in the last ${REPORTS.recent_min} min). Most said: ${esc(KIND[Object.entries(cr.kinds).sort((x, y) => y[1] - x[1])[0][0]])}.</div>`
-      : (REPORTS && REPORTS.enabled ? `<div class="crowd">No one has reported a problem with ${esc(b.name)} here in the last hour.</div>` : "");
-    const key = `rep:${CC}:${b.name}`;
-    const taps = REPORTS && REPORTS.enabled ? `<div style="margin-top:10px;font-size:14px;font-weight:500">Having trouble with ${esc(b.name)}? Tap what's failing:</div>
-      <div class="taps" data-bank="${esc(b.name)}">${Object.entries(KIND).map(([k, t]) => `<button data-kind="${k}"${remembered(key) ? " disabled" : ""}>${t}</button>`).join("")}</div>
-      <div class="small tapmsg" aria-live="polite">${remembered(key) ? "Thanks, your report is counted. You can report this bank again in 30 minutes." : ""}</div>` : "";
-    if (b.feedless) return `<div class="card"><h3>${esc(b.name)}</h3><p style="margin:0">None of the companies we watch publishes a status for ${esc(b.name)}${REPORTS && REPORTS.enabled ? ", so reports from people are the only signal here" : ""}.${c.rail_status === "major" ? " The national transfer system is having trouble right now, which affects every bank." : ""}</p>${crowd}${taps}</div>`;
-    return `<div class="card"><h3><span class="dot d-${b.status}" style="display:inline-block;margin:0 8px 2px 0"></span>${esc(b.name)}: ${WORD[b.status]}</h3>
-      <p style="margin:0 0 8px">${line}</p>
-      ${sigList(b.signals)}
-      ${fresh.map(i => `<div class="sig"><span class="dot d-${i.impact === "critical" || i.impact === "major" ? "major" : "degraded"}"></span><div><strong>${esc(i.title)}</strong> <span class="small">· ${esc(i.source)} · updated ${ago(i.updated)}</span>${i.note ? `<br><span class="small">${esc(i.note)}</span>` : ""}</div></div>`).join("")}
-      ${crowd}${taps}
-    </div>`;
+  // ---------- slides ----------
+  function slide(fromEl, toEl, dir) {
+    if (fromEl === toEl) return;
+    toEl.hidden = false;
+    if (REDUCE || !fromEl || !toEl.animate) { if (fromEl) fromEl.hidden = true; return; }
+    const parent = toEl.parentElement;
+    parent.style.minHeight = Math.max(fromEl.offsetHeight, 1) + "px";
+    Object.assign(fromEl.style, {position: "absolute", top: "0", left: "0", right: "0"});
+    const opts = {duration: 380, easing: "cubic-bezier(.2,.8,.2,1)"};
+    fromEl.animate([{transform: "translateX(0)", opacity: 1}, {transform: `translateX(${-dir * 28}%)`, opacity: 0}], opts);
+    toEl.animate([{transform: `translateX(${dir * 100}%)`}, {transform: "translateX(0)"}], opts).finished.then(() => {
+      fromEl.hidden = true; fromEl.removeAttribute("style"); parent.style.minHeight = "";
+    });
   }
+  function show(id, dir) {
+    const from = $(current), to = $(id);
+    slide(from, to, dir || 1);
+    current = id;
+    const top = $("stage").getBoundingClientRect().top + scrollY - 10;
+    if (scrollY > top) scrollTo({top, behavior: REDUCE ? "auto" : "smooth"});
+  }
+  function route(dir) {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith("bank/")) { BANK = h.slice(5); renderBankScreen(); show("s-bank", dir); }
+    else if (h === "help") { show("s-help", dir); }
+    else show("s-home", dir);
+  }
+  function nav(hash) { history.pushState(null, "", location.pathname + location.search + hash); route(1); }
+  addEventListener("popstate", () => route(-1));
+  document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => nav("#")));
+  $("home-link").addEventListener("click", e => { e.preventDefault(); nav("#"); });
 
-  function sigRow(s) { return `<div class="sig"><span class="dot d-${s.status}"></span><div><strong>${WORD[s.status]}</strong> · ${esc(s.what)} <span class="small">(${esc(s.source)}${s.official ? ", the bank's own status page" : ""})</span></div></div>`; }
-  function sigList(sigs) {
-    if (sigs.length <= 4) return sigs.map(sigRow).join("");
-    const bad = sigs.filter(s => RANK[s.status] >= 1), good = sigs.filter(s => RANK[s.status] < 1);
-    const srcs = [...new Set(good.map(s => s.source))].join(", ");
-    return bad.map(sigRow).join("") + (good.length ? `<details><summary>${bad.length ? "The other " : "All "}${good.length} checks working (${esc(srcs)})</summary>${good.map(sigRow).join("")}</details>` : "");
-  }
+  // ---------- data helpers ----------
+  const country = () => DATA.countries[CC];
   function crowdFor(name) { return REPORTS && REPORTS.enabled && (REPORTS.banks || []).find(e => e.bank === name) || null; }
   function allBanks(c) {
     const feed = c.banks.map(b => b.name);
-    const extra = (REPORTS && (REPORTS.banks_allowed || (REPORTS.enabled ? [] : REPORTS.banks)) || []).filter(n => !feed.includes(n))
+    const extra = ((REPORTS && (REPORTS.banks_allowed || (!REPORTS.enabled && REPORTS.banks))) || []).filter(n => !feed.includes(n))
       .map(n => ({name: n, status: "unknown", signals: [], feedless: true}));
     return c.banks.concat(extra);
   }
+  function findBank(name) { return allBanks(country()).find(b => b.name === name); }
+  function searchBanks(q) {
+    const cq = compact(q); if (!cq) return [];
+    const alias = Object.entries(ALIAS).filter(([, a]) => a.some(w => cq.includes(w))).map(([n]) => n);
+    return allBanks(country()).filter(b => compact(b.name).includes(cq) || alias.includes(b.name)).slice(0, 7);
+  }
+  const heat = b => (crowdFor(b.name) || {}).recent || 0;
 
-  function renderBank() {
-    const c = DATA.countries[CC], q = $("bank").value.trim().toLowerCase();
-    if (!q) { $("bankres").innerHTML = ""; return; }
-    const compact = x => x.toLowerCase().replace(/[^a-z0-9]/g, "");
-    const cq = compact(q), alias = Object.entries(ALIAS).filter(([, a]) => a.some(w => cq.includes(w))).map(([n]) => n);
-    const hits = allBanks(c).filter(b => compact(b.name).includes(cq) || cq.includes(compact(b.name).slice(0, 5)) || alias.includes(b.name));
-    $("bankres").innerHTML = hits.length ? hits.slice(0, 3).map(b => bankCard(b, c)).join("")
-      : `<div class="card"><p style="margin:0">We don't have a status feed that covers “${esc($("bank").value.trim())}” in ${esc(c.name)} yet. The national transfer status above still applies.</p></div>`;
-    $("bankres").querySelectorAll(".taps button").forEach(btn => btn.addEventListener("click", () => report(btn)));
+  // ---------- home: verdict ----------
+  function verdict(c) {
+    const rail = c.rails.filter(r => RANK[r.status] >= 2);
+    const crowdWide = REPORTS && REPORTS.widespread_transfer_failures;
+    let tone = "ok", h, p;
+    if (c.rail_status === "major") {
+      tone = "bad"; h = "It's not you. It's the network.";
+      p = `${andList(c.rail_reporters)} report trouble sending money in ${c.name} right now. Transfers from every bank may fail or land late. Don't send the same transfer twice.`;
+    } else if (crowdWide) {
+      tone = "bad"; h = "Lots of people can't send money right now.";
+      p = `People at ${andList(REPORTS.spread_banks.slice(0, 3))}${REPORTS.spread_banks.length > 3 ? " and others" : ""} reported failed transfers in the last ${REPORTS.recent_min} minutes. That usually means the network, not one bank. The payment companies haven't confirmed it yet.`;
+    } else if (c.rail_status === "degraded") {
+      tone = "warn"; h = "Mostly working. One company sees trouble.";
+      p = `${esc(c.rail_reporters[0])} reports: ${rail.map(r => esc(r.what)).join("; ")}. The others look normal, so it may only be them.`;
+    } else if (c.rail_status === "operational") {
+      const srcs = [...new Set(c.rails.map(r => r.source))];
+      h = "Transfers are going through.";
+      p = `${andList(srcs)} ${srcs.length > 1 ? "see" : "sees"} no problems sending money in ${c.name}. If yours failed, check your bank below.`;
+    } else { tone = "unknown"; h = `We can't see the network in ${c.name}.`; p = "Check your bank below."; }
+    const sick = allBanks(c).filter(b => RANK[b.status] >= 2 || heat(b) >= (REPORTS?.threshold || 3));
+    const flag = sick.length ? `<button class="flag" data-bank="${esc(sick[0].name)}"><span class="dot s-${sick[0].status === "unknown" ? "degraded" : sick[0].status}"></span><span>${sick.length === 1 ? `<b>${esc(sick[0].name)}</b> has problems right now` : `<b>${sick.length} banks</b> have problems right now, starting with ${esc(sick[0].name)}`}</span></button>` : "";
+    $("hero").className = "hero " + tone;
+    $("say").innerHTML = `<h1>${esc(h)}</h1><p>${p}</p>${flag}<p class="who">Checked ${ago(DATA.generated)}.</p>`;
+    $("say").querySelectorAll("[data-bank]").forEach(b => b.addEventListener("click", () => nav("#bank/" + encodeURIComponent(b.dataset.bank))));
   }
 
-  function render() {
-    const c = DATA.countries[CC];
-    document.querySelectorAll("#countries button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === CC));
-    verdict(c);
+  // ---------- home: the network map ----------
+  const COLOR = {operational: "#00A86B", degraded: "#E89400", maintenance: "#E89400", partial: "#E89400", major: "#E5212F", unknown: "#A6AECB"};
+  function mapNodes(c) {
+    const n = innerWidth < 560 ? 8 : 10;
     const every = allBanks(c);
-    $("banklist").innerHTML = every.map(b => `<option value="${esc(b.name)}">`).join("");
-    const heat = b => (crowdFor(b.name) || {}).recent || 0;
-    const sorted = [...every].sort((a, b) => (RANK[b.status] - RANK[a.status]) || (heat(b) - heat(a)) || a.name.localeCompare(b.name));
-    $("grid").innerHTML = sorted.length ? sorted.map(b => `<button class="bank" data-n="${esc(b.name)}"><span class="dot d-${b.status}"></span>${esc(b.name)}<span class="st">${b.feedless ? (heat(b) ? heat(b) + " reports" : "Reports only") : WORD[b.status]}</span></button>`).join("") : '<p class="small">No bank-level feeds for this country yet.</p>';
-    $("grid").querySelectorAll(".bank").forEach(btn => btn.addEventListener("click", () => { $("bank").value = btn.dataset.n; renderBank(); $("bank").scrollIntoView({behavior: "smooth", block: "center"}); }));
-    $("allbanks").hidden = !sorted.length;
+    const pick = [], add = b => { if (b && !pick.includes(b) && pick.length < n) pick.push(b); };
+    every.filter(b => RANK[b.status] >= 2 || heat(b)).sort((a, b) => RANK[b.status] - RANK[a.status] || heat(b) - heat(a)).forEach(add);
+    (POPULAR[CC] || []).forEach(name => add(every.find(b => b.name === name)));
+    every.forEach(add);
+    return pick;
+  }
+  function drawMap(c) {
+    const small = innerWidth < 560, svg = $("map"), W = small ? 330 : 420, H = small ? 300 : 360, cx = W / 2, cy = H / 2 + 2, rx = small ? 112 : 158, ry = small ? 112 : 132;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const nodes = mapNodes(c);
+    const hubTone = c.rail_status === "major" || (REPORTS && REPORTS.widespread_transfer_failures) ? "major" : c.rail_status === "degraded" ? "degraded" : c.rail_status === "operational" ? "operational" : "unknown";
+    let spokes = "", pulses = "", labels = "";
+    nodes.forEach((b, i) => {
+      const a = -Math.PI / 2 + (i / nodes.length) * Math.PI * 2;
+      const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+      const name = b.name.replace(" (ALAT)", "").replace(" Bank", "").replace("Co-operative", "Co-op");
+      const w = Math.max(58, name.length * 8.1 + 36), h = 30;
+      const st = b.status === "unknown" && heat(b) >= (REPORTS?.threshold || 3) ? "degraded" : b.status;
+      const broken = RANK[st] >= 2 || hubTone === "major";
+      const col = broken ? COLOR[RANK[st] >= 2 ? st : "major"] : st === "unknown" ? "#B9C0DB" : "#7FD6B4";
+      spokes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="${broken ? 2.5 : 2}" ${broken ? 'stroke-dasharray="5 6"' : ""} stroke-linecap="round"/>`;
+      if (!broken && !REDUCE && st !== "unknown") {
+        const out = i % 2 === 0, dur = (2.4 + (i % 3) * .5).toFixed(1);
+        const path = out ? `M${cx},${cy} L${x.toFixed(1)},${y.toFixed(1)}` : `M${x.toFixed(1)},${y.toFixed(1)} L${cx},${cy}`;
+        pulses += `<circle r="3.6" fill="#00A86B"><animateMotion dur="${dur}s" begin="-${(i * .37 + .2).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`;
+      }
+      const r = heat(b);
+      labels += `<g class="node" tabindex="0" role="button" aria-label="${esc(b.name)}: ${WORD[b.status]}${r ? `, ${r} recent reports` : ""}" data-bank="${esc(b.name)}" transform="translate(${(x - w / 2).toFixed(1)},${(y - h / 2).toFixed(1)})">
+        <rect width="${w.toFixed(1)}" height="${h}" rx="15" fill="#fff" stroke="${RANK[st] >= 2 ? COLOR[st] : "#D7DEF5"}" stroke-width="${RANK[st] >= 2 ? 2.5 : 1.2}"/>
+        <circle cx="14" cy="15" r="4.5" fill="${COLOR[st]}"/>
+        <text x="25" y="19.5" font-size="13" font-weight="600" fill="#0D1A45">${esc(name)}</text>
+        ${r ? `<g transform="translate(${(w - 6).toFixed(1)},-4)"><circle r="10" fill="#0D1A45"/><text text-anchor="middle" y="4" font-size="11" font-weight="700" fill="#fff">${r > 99 ? "99+" : r}</text></g>` : ""}
+      </g>`;
+    });
+    const hubCol = COLOR[hubTone];
+    const ring = hubTone === "major" && !REDUCE ? `<circle cx="${cx}" cy="${cy}" r="46" fill="none" stroke="${hubCol}" stroke-width="2"><animate attributeName="r" values="46;64" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.6s" repeatCount="indefinite"/></circle>` : "";
+    svg.innerHTML = `${spokes}${pulses}${ring}
+      <circle cx="${cx}" cy="${cy}" r="${small ? 40 : 46}" fill="${hubTone === "operational" ? "#0D1A45" : hubCol}"/>
+      <text x="${cx}" y="${cy + 1}" text-anchor="middle" font-size="${HUB[CC].length > 6 ? 14 : 16}" font-weight="750" fill="#fff">${esc(HUB[CC])}</text>
+      <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10.5" fill="#fff" opacity=".85">${hubTone === "operational" ? "flowing" : hubTone === "major" ? "trouble" : hubTone === "degraded" ? "patchy" : "no feed"}</text>
+      ${labels}`;
+    svg.setAttribute("aria-label", `${HUB[CC]} and ${nodes.length} banks. ${nodes.map(b => `${b.name}: ${WORD[b.status]}`).join(". ")}`);
+    svg.querySelectorAll(".node").forEach(g => {
+      const open = () => nav("#bank/" + encodeURIComponent(g.dataset.bank));
+      g.addEventListener("click", open);
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+
+  // ---------- home: search, chips, feed ----------
+  let sel = -1;
+  function suggest() {
+    const list = searchBanks($("q").value), box = $("sugg");
+    sel = -1;
+    if (!$("q").value.trim()) { box.hidden = true; $("q").setAttribute("aria-expanded", "false"); return; }
+    box.innerHTML = list.length ? list.map((b, i) => `<button role="option" id="o${i}" data-bank="${esc(b.name)}"><span>${esc(b.name)}</span><span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)"><span class="dot s-${b.status}"></span>${WORD[b.status]}</span></button>`).join("")
+      : `<div style="padding:12px;color:var(--ink-2)">We don't track “${esc($("q").value.trim())}” in ${esc(country().name)} yet. The network status above still applies.</div>`;
+    box.hidden = false; $("q").setAttribute("aria-expanded", "true");
+    box.querySelectorAll("[data-bank]").forEach(b => b.addEventListener("click", () => pickBank(b.dataset.bank)));
+  }
+  function pickBank(name) { $("sugg").hidden = true; $("q").value = ""; nav("#bank/" + encodeURIComponent(name)); }
+  $("q").addEventListener("input", () => { if (DATA) suggest(); });
+  $("q").addEventListener("keydown", e => {
+    const opts = [...$("sugg").querySelectorAll("[role=option]")];
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); if (!opts.length) return;
+      sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+      opts.forEach((o, i) => o.setAttribute("aria-selected", i === sel)); $("q").setAttribute("aria-activedescendant", "o" + sel);
+    } else if (e.key === "Enter" && opts.length) { e.preventDefault(); pickBank(opts[Math.max(sel, 0)].dataset.bank); }
+    else if (e.key === "Escape") { $("sugg").hidden = true; }
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".field")) $("sugg").hidden = true; });
+
+  function renderChips(c) {
+    const every = allBanks(c);
+    const list = (POPULAR[CC] || []).map(n => every.find(b => b.name === n)).filter(Boolean);
+    $("chips").innerHTML = list.map(b => `<button class="chip" data-bank="${esc(b.name)}"><span class="dot s-${b.status}"></span>${esc(b.name)}</button>`).join("");
+    $("chips").querySelectorAll("[data-bank]").forEach(b => b.addEventListener("click", () => nav("#bank/" + encodeURIComponent(b.dataset.bank))));
+  }
+
+  function renderFeed(c) {
     const fresh = c.incidents.filter(i => !i.stale), old = c.incidents.filter(i => i.stale);
-    const inc = i => `<div class="card inc"><div class="meta">${esc(i.source)} · ${i.stale ? `opened ${when(i.started)}, last updated ${ago(i.updated)}` : `updated ${ago(i.updated)}`} · ${esc(i.status)}</div>
-      <strong>${i.url ? `<a href="${esc(i.url)}" rel="noopener" target="_blank">${esc(i.title)}</a>` : esc(i.title)}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ""}</div>`;
-    $("incidents").innerHTML = (fresh.length ? fresh.map(inc).join("") : `<p>None of the companies we watch has an open, recent incident in ${esc(c.name)}.</p>`) +
-      (old.length ? `<details><summary>Old incidents left open (${old.length}, not updated in ${DATA.stale_days}+ days, not counted)</summary>${old.map(inc).join("")}</details>` : "");
-    $("crowdSec").hidden = !(REPORTS && REPORTS.enabled);
-    if (REPORTS && REPORTS.enabled) {
-      const top = (REPORTS.banks || []).slice(0, 6);
-      $("crowdTop").innerHTML = top.length ? `<ul class="top">${top.map(e => `<li><button data-n="${esc(e.bank)}">${esc(e.bank)}</button><span><span class="count">${e.last_hour}</span> ${e.last_hour === 1 ? "report" : "reports"}${e.recent ? ` · ${e.recent} in last ${REPORTS.recent_min} min` : ""}</span></li>`).join("")}</ul>`
-        : `<p class="small" style="margin:6px 0 0">No problem reports in ${esc(c.name)} in the last hour. Find your bank below and tap if something's failing.</p>`;
-      $("crowdTop").querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { $("bank").value = btn.dataset.n; renderBank(); $("bank").scrollIntoView({behavior: "smooth", block: "center"}); }));
-    }
-    $("helperSec").hidden = CC !== "NG";
-    renderBank();
-    const p = new URLSearchParams(location.search); p.set("c", CC); history.replaceState(null, "", "?" + p);
+    const one = i => `<article class="inc${i.impact === "critical" || i.impact === "major" ? " major" : ""}">
+      <span class="when">${esc(i.source)}, ${i.stale ? `opened ${when(i.started)}, last update ${ago(i.updated)}` : `updated ${ago(i.updated)}`}</span>
+      <strong>${i.url ? `<a href="${esc(i.url)}" rel="noopener" target="_blank" style="color:inherit">${esc(i.title)}</a>` : esc(i.title)}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ""}</article>`;
+    $("feed").innerHTML = (fresh.length ? fresh.map(one).join("") : `<p style="margin:0;color:var(--ink-2)">No open, recent incidents in ${esc(c.name)}.</p>`) +
+      (old.length ? `<details class="old"><summary>${old.length} old incidents left open (no update in ${DATA.stale_days}+ days, not counted)</summary><div class="feed">${old.map(one).join("")}</div></details>` : "");
   }
 
-  function loadReports() {
-    return fetch("/api/reports?c=" + CC).then(r => r.json()).then(d => { REPORTS = d; }).catch(() => { REPORTS = null; });
+  function renderCrowdDoor() {
+    const on = REPORTS && REPORTS.enabled;
+    $("open-crowd").hidden = !on;
+    if (!on) return;
+    const n = (REPORTS.banks || []).reduce((s, e) => s + e.last_hour, 0);
+    const top = (REPORTS.banks || [])[0];
+    $("crowd-n").textContent = n;
+    $("crowd-l").textContent = n ? `${n === 1 ? "report" : "reports"} from people in the last hour${top ? `, most about ${top.bank}` : ""}. Tap your bank to add yours.` : "reports from people in the last hour. Having trouble? Tap your bank and say what's failing.";
+    $("open-crowd").onclick = () => top ? nav("#bank/" + encodeURIComponent(top.bank)) : $("q").focus();
   }
 
-  function report(btn) {
-    const box = btn.closest(".taps"), bank = box.dataset.bank, msg = box.nextElementSibling;
-    box.querySelectorAll("button").forEach(b => b.disabled = true);
+  function renderHome() {
+    const c = country();
+    document.querySelectorAll("#cc button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === CC));
+    verdict(c); drawMap(c); renderChips(c); renderFeed(c); renderCrowdDoor();
+    $("open-help").hidden = CC !== "NG";
+    const down = DATA.sources.filter(s => !s.ok).map(s => s.name);
+    $("checked").textContent = `Checked ${when(DATA.generated)}.${down.length ? ` Couldn't reach ${andList(down)}.` : ""}`;
+  }
+
+  // ---------- bank screen ----------
+  function sigRow(s) { return `<div class="sig"><span class="dot s-${s.status}"></span><div><strong>${WORD[s.status]}</strong>: ${esc(s.what)}<small>${esc(s.source)}${s.official ? ", the bank's own status page" : ""}</small></div></div>`; }
+  function sigList(sigs) {
+    if (!sigs.length) return "";
+    if (sigs.length <= 4) return `<div class="sigs">${sigs.map(sigRow).join("")}</div>`;
+    const bad = sigs.filter(s => RANK[s.status] >= 1), good = sigs.filter(s => RANK[s.status] < 1);
+    return `<div class="sigs">${bad.map(sigRow).join("")}${good.length ? `<details><summary>${bad.length ? "The other " : "All "}${good.length} checks are working</summary>${good.map(sigRow).join("")}</details>` : ""}</div>`;
+  }
+  function renderBankScreen() {
+    if (!DATA) { $("bank-body").innerHTML = "<p>Loading…</p>"; return; }
+    const c = country(), b = findBank(BANK);
+    if (!b) { $("bank-body").innerHTML = `<div class="bankhead" style="background:#E3E7F5"><h1>${esc(BANK)}</h1><p>We don't track this in ${esc(c.name)}. The network status on the home screen still applies.</p></div>`; return; }
+    const fresh = c.incidents.filter(i => !i.stale && (i.banks || []).includes(b.name));
+    const cr = crowdFor(b.name), thr = REPORTS?.threshold || 3;
+    const bad = RANK[b.status] >= 2, crowdHot = cr && cr.recent >= thr;
+    const strong = b.signals.some(s => s.official && RANK[s.status] >= 2) || fresh.some(i => i.source !== "Mono");
+    let tone = bad || crowdHot ? "warn" : b.feedless ? "unknown" : "ok", line;
+    if (c.rail_status === "major") { tone = "bad"; line = bad ? `${b.name} has problems, and so does the national network. Transfers from every bank are struggling.` : `${b.name} itself looks fine. The trouble is the national network, so transfers from every bank may fail.`; }
+    else if (bad && strong) { tone = "bad"; line = `${b.name} is reporting problems right now. It's likely them, not you.`; }
+    else if (bad) line = `Mono can't connect to ${b.name}'s app or online banking. That usually means the app or login is struggling. Transfers may still go through.`;
+    else if (crowdHot) line = `No company has confirmed it, but ${cr.recent} people reported problems with ${b.name} in the last ${REPORTS.recent_min} minutes.`;
+    else if (b.feedless) line = `No company publishes a live status for ${b.name}${REPORTS?.enabled ? ", so reports from people are the signal here" : ""}.`;
+    else line = `No problems reported for ${b.name}. If something failed, it may be the receiving bank, or a problem nobody has reported yet.`;
+    const bg = {ok: "var(--ok-bg)", warn: "var(--warn-bg)", bad: "var(--bad-bg)", unknown: "#E3E7F5"}[tone];
+    const key = `rep:${CC}:${b.name}`, done = remembered(key);
+    const taps = REPORTS && REPORTS.enabled ? `<h2>Having trouble with ${esc(b.name)}?</h2><p style="margin:-4px 0 0;color:var(--ink-2)">Tap what's failing. It helps everyone else checking.</p>
+      <div class="taps" id="taps">${Object.entries(KIND).map(([k, t]) => `<button class="tap" data-kind="${k}"${done ? " disabled" : ""}>${t}</button>`).join("")}</div>
+      <div class="tapnote" id="tapnote" aria-live="polite">${done ? "Thanks, your report is counted. You can report this bank again in 30 minutes." : ""}</div>` : "";
+    const crowd = REPORTS && REPORTS.enabled ? `<div class="count"><span class="n">${cr ? cr.last_hour : 0}</span><span class="l">${cr ? `${cr.last_hour === 1 ? "person" : "people"} reported a problem in the last hour. Most said: ${esc(KIND[Object.entries(cr.kinds).sort((x, y) => y[1] - x[1])[0][0]].toLowerCase())}.` : "reports about this bank in the last hour."}</span></div>` : "";
+    $("bank-body").innerHTML = `<div class="bankhead" style="background:${bg}">
+        <h1>${esc(b.name)}</h1>
+        <span class="pill"><span class="dot s-${b.feedless && crowdHot ? "degraded" : b.status}"></span>${b.feedless ? (crowdHot ? "Reported by people" : "No live feed") : WORD[b.status]}</span>
+        <p>${esc(line)}</p>
+      </div>
+      ${taps}
+      ${crowd}
+      ${b.signals.length || fresh.length ? `<h2>What the companies see</h2>${sigList(b.signals)}` : ""}
+      ${fresh.length ? `<div class="feed" style="margin-top:10px">${fresh.map(i => `<article class="inc${i.impact === "critical" || i.impact === "major" ? " major" : ""}"><span class="when">${esc(i.source)}, updated ${ago(i.updated)}</span><strong>${esc(i.title)}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ""}</article>`).join("")}</div>` : ""}
+      ${CC === "NG" ? `<div class="doors" style="grid-template-columns:1fr"><button class="door money" data-help><strong>Debited, but the money never arrived?</strong><span>See when ${esc(b.name)} must reverse it, and get the complaint written for you.</span></button></div>` : ""}`;
+    $("bank-body").querySelectorAll(".tap").forEach(t => t.addEventListener("click", () => report(t, b.name)));
+    const h = $("bank-body").querySelector("[data-help]");
+    if (h) h.addEventListener("click", () => { $("hbank").value = b.name; nav("#help"); });
+  }
+
+  function report(btn, bank) {
+    document.querySelectorAll("#taps .tap").forEach(b => b.disabled = true);
+    const note = $("tapnote");
     fetch("/api/report", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({country: CC, bank, kind: btn.dataset.kind})})
       .then(r => r.json().then(j => [r.status, j]))
       .then(([code, j]) => {
         if (code === 200 || code === 409) {
           remember(`rep:${CC}:${bank}`);
-          msg.textContent = code === 200 ? "Thanks, your report is counted. Others checking this bank will see it." : j.error;
           if (code === 200 && REPORTS && REPORTS.enabled) {
-            // show your own report straight away; the shared count is cached at the edge for a few seconds
             let e = REPORTS.banks.find(x => x.bank === bank);
             if (!e) REPORTS.banks.push(e = {bank, last_hour: 0, recent: 0, recent_transfer: 0, kinds: {}});
             e.last_hour++; e.recent++; e.kinds[btn.dataset.kind] = (e.kinds[btn.dataset.kind] || 0) + 1;
             if (btn.dataset.kind === "transfer") e.recent_transfer++;
             REPORTS.banks.sort((x, y) => y.recent - x.recent || y.last_hour - x.last_hour);
           }
-          render();
-        } else { msg.textContent = j.error || "Couldn't send that. Try again."; box.querySelectorAll("button").forEach(b => b.disabled = false); }
+          renderBankScreen(); renderHome();
+          const t = document.querySelector(`#taps .tap[data-kind="${btn.dataset.kind}"]`); if (t && code === 200) t.classList.add("sent");
+          $("tapnote").textContent = code === 200 ? "Counted. Thanks, others checking this bank will see it." : j.error;
+        } else { note.textContent = j.error || "That didn't send. Try again."; document.querySelectorAll("#taps .tap").forEach(b => b.disabled = false); }
       })
-      .catch(() => { msg.textContent = "Couldn't send that. Check your connection."; box.querySelectorAll("button").forEach(b => b.disabled = false); });
+      .catch(() => { note.textContent = "That didn't send. Check your connection and try again."; document.querySelectorAll("#taps .tap").forEach(b => b.disabled = false); });
   }
 
-  function load() {
+  // ---------- help flow ----------
+  const RULES = {
+    transfer: {hours: 24, what: "a failed transfer", rule: "CBN rules: failed instant transfers must be reversed within 24 hours."},
+    atm_own: {hours: 24, what: "a failed withdrawal at my own bank's ATM", rule: "CBN rules: a failed withdrawal at your own bank's ATM must be reversed instantly, or within 24 hours at most."},
+    atm_other: {hours: 48, what: "a failed withdrawal at another bank's ATM", rule: "CBN rules: a failed withdrawal at another bank's ATM must be refunded within 48 hours."},
+    pos: {hours: 72, what: "a failed POS or online card payment", rule: "CBN rules: failed or disputed POS and online payments must be resolved within 72 hours."},
+  };
+  let htype = "transfer", hstep = 1;
+  function step(n) {
+    if (n === hstep) return;
+    const dir = n > hstep ? 1 : -1;
+    if (n === 4) letters();
+    slide($("h" + hstep), $("h" + n), dir);
+    hstep = n;
+    document.querySelectorAll("#steps i").forEach((el, i) => el.classList.toggle("on", i < n));
+    const top = $("steps").getBoundingClientRect().top + scrollY - 70;
+    if (scrollY > top) scrollTo({top, behavior: REDUCE ? "auto" : "smooth"});
+    const f = $("h" + n).querySelector("input, .go");
+    if (f && n > 1) setTimeout(() => f.focus({preventScroll: true}), REDUCE ? 0 : 390);
+  }
+  document.querySelectorAll("#htype .opt").forEach(o => o.addEventListener("click", () => {
+    htype = o.dataset.v;
+    document.querySelectorAll("#htype .opt").forEach(x => x.setAttribute("aria-pressed", x === o));
+    step(2);
+  }));
+  document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => step(Number(b.dataset.step))));
+  $("hnow").addEventListener("click", () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); $("hwhen").value = d.toISOString().slice(0, 16); step(3); });
+  const v = id => $(id).value.trim();
+  const blank = (s, ph) => s || `[${ph}]`;
+  function letters() {
+    const r = RULES[htype], t = v("hwhen") ? new Date(v("hwhen")) : null;
+    let due;
+    if (t && !isNaN(t)) {
+      const end = new Date(t.getTime() + r.hours * 3600000), late = Date.now() > end;
+      due = late ? `<div class="due late"><strong>The ${r.hours}-hour window closed ${when(end)}.</strong>${esc(r.rule)} If the money still isn't back, send the complaint below today.</div>`
+        : `<div class="due wait"><strong>Your bank has until ${when(end)}.</strong>${esc(r.rule)} Many reversals happen on their own before then. If it isn't back by that time, send the complaint below.</div>`;
+    } else due = `<div class="due unset"><strong>${r.hours} hours to reverse it.</strong>${esc(r.rule)} Add the date and time to see your exact deadline.</div>`;
+    const amt = v("hamount") ? "₦" + v("hamount").replace(/^₦/, "") : "", dateTxt = t && !isNaN(t) ? when(t) : "";
+    const details = [`Date and time: ${blank(dateTxt, "date and time")}`, `Amount: ${blank(amt, "amount")}`, `Account number: ${blank(v("hacct"), "your account number")}`, `Transaction reference: ${blank(v("href"), "reference from your debit alert")}`]
+      .concat(htype === "transfer" ? [`Beneficiary: ${blank(v("hto"), "recipient's name and bank")}`] : []).join("\n");
+    const rule = r.rule.replace(/^CBN rules: /, "Under CBN rules, ");
+    const bankLetter = `Subject: Complaint: ${r.what}, ${blank(amt, "amount")}, not reversed\n\nDear ${blank(v("hbank"), "Bank")} Customer Care,\n\nI am writing to report ${r.what}. My account was debited, but the transaction did not complete and the money has not been reversed.\n\n${details}\n\n${rule} Please reverse the debit to my account and send me a complaint tracking number.\n\nYours faithfully,\n${blank(v("hname"), "your full name")}\n[phone number]`;
+    const cpdLetter = `Subject: Escalation: unresolved complaint against ${blank(v("hbank"), "bank name")}\n\nThe Director,\nConsumer Protection Department,\nCentral Bank of Nigeria\n\nDear Sir/Madam,\n\nI wish to escalate a complaint against ${blank(v("hbank"), "bank name")} about ${r.what} that has not been reversed.\n\n${details}\n\nI complained to the bank on [date of your complaint] (tracking number: [tracking number, if any]). ${rule} The bank has [not acknowledged my complaint within 3 days / not resolved it within 2 weeks].\n\nI attach my debit alert or statement and evidence of my complaint to the bank. I request that the CBN direct the bank to reverse the debit.\n\nYours faithfully,\n${blank(v("hname"), "your full name")}\n[address]\n[phone number]\n[email]`;
+    const mail = (to, txt) => { const [first, ...rest] = txt.split("\n"); return `mailto:${to}?subject=${encodeURIComponent(first.replace(/^Subject:\s*/, ""))}&body=${encodeURIComponent(rest.join("\n").trim())}`; };
+    $("hout").innerHTML = due + `<div class="letter"><h3>First, complain to your bank</h3><p>By email or the app's support chat. Keep a copy and ask for a tracking number.</p>
+      <textarea id="l1" aria-label="Complaint to your bank">${esc(bankLetter)}</textarea>
+      <div class="next" style="margin-top:10px"><button class="go" data-copy="l1">Copy letter</button><a class="ghost" id="m1" href="${esc(mail("", bankLetter))}">Open in email</a></div>
+      <h3>If the bank doesn't fix it, escalate to the CBN</h3><p>Only after the bank fails to acknowledge within 3 days or resolve within 2 weeks. Fill in the parts in square brackets.</p>
+      <textarea id="l2" aria-label="Escalation to the CBN">${esc(cpdLetter)}</textarea>
+      <div class="next" style="margin-top:10px"><button class="go" data-copy="l2">Copy letter</button><a class="ghost" id="m2" href="${esc(mail("cpd@cbn.gov.ng", cpdLetter))}">Email cpd@cbn.gov.ng</a></div></div>`;
+    ["l1", "l2"].forEach((id, k) => $(id).addEventListener("input", () => { $(k ? "m2" : "m1").href = mail(k ? "cpd@cbn.gov.ng" : "", $(id).value); }));
+    $("hout").querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+      const ta = $(b.dataset.copy);
+      (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy letter", 1600); })
+        .catch(() => { ta.select(); document.execCommand("copy"); });
+    }));
+  }
+  $("open-help").addEventListener("click", () => nav("#help"));
+
+  // ---------- loading ----------
+  function loadReports() { return fetch("/api/reports?c=" + CC).then(r => r.json()).then(d => { REPORTS = d; }).catch(() => { REPORTS = null; }); }
+  function renderAll() { renderHome(); if (current === "s-bank") renderBankScreen(); }
+  function load(first) {
     return Promise.all([fetch("/api/status").then(r => r.json()), loadReports()]).then(([d]) => {
       if (d.error) throw new Error(d.error);
       DATA = d;
       if (!DATA.countries[CC]) CC = "NG";
-      $("countries").innerHTML = Object.values(DATA.countries).map(c => `<button data-c="${c.code}">${esc(c.name)}</button>`).join("");
-      $("countries").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { CC = b.dataset.c; loadReports().then(render); }));
-      render();
-      const down = DATA.sources.filter(s => !s.ok).map(s => s.name);
-      $("checked").textContent = `Checked ${when(DATA.generated)}.${down.length ? ` Couldn't reach: ${down.join(", ")}.` : ""}`;
+      if (first) {
+        $("cc").innerHTML = Object.values(DATA.countries).map(c => `<button data-c="${c.code}" aria-label="${esc(c.name)}">${esc(FLAG[c.code] || c.name)}</button>`).join("");
+        $("cc").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          CC = b.dataset.c; const p = new URLSearchParams(location.search); p.set("c", CC);
+          history.replaceState(null, "", "?" + p + (current === "s-help" ? "#help" : ""));
+          loadReports().then(() => { if (current === "s-bank") nav("#"); renderAll(); });
+        }));
+      }
+      renderAll();
     }).catch(() => {
-      $("verdict").className = "verdict v-unknown";
-      $("verdict").innerHTML = "<h2>Couldn't load live status</h2><p>Please refresh in a minute.</p>";
+      $("hero").className = "hero unknown";
+      $("say").innerHTML = "<h1>We couldn't load live status.</h1><p>Check your connection, then refresh this page.</p>";
     });
   }
-
-  // ---- failed transaction helper (Nigeria) ----
-  const RULES = {
-    transfer: {hours: 24, what: "a failed transfer", rule: "CBN requires failed instant transfers to be reversed within 24 hours."},
-    atm_own: {hours: 24, what: "a failed withdrawal at my own bank's ATM", rule: "CBN requires failed withdrawals at your own bank's ATM to be reversed instantly, or within 24 hours at most."},
-    atm_other: {hours: 48, what: "a failed withdrawal at another bank's ATM", rule: "CBN requires failed withdrawals at another bank's ATM to be refunded within 48 hours."},
-    pos: {hours: 72, what: "a failed POS or online card payment", rule: "CBN requires disputed or failed POS and online payments to be resolved within 72 hours."},
-  };
-  const v = id => $(id).value.trim();
-  const blank = (s, ph) => s || `[${ph}]`;
-
-  function helper() {
-    const r = RULES[$("htype").value], whenStr = v("hwhen");
-    const t = whenStr ? new Date(whenStr) : null;
-    let deadline = "";
-    if (t && !isNaN(t)) {
-      const due = new Date(t.getTime() + r.hours * 3600000), late = Date.now() > due;
-      deadline = `<div class="deadline ${late ? "v-bad" : "v-warn"}" style="border:1px solid">${esc(r.rule)} ${late
-        ? `<strong>That time ran out ${when(due)}. If the money still isn't back, send the complaint below now.</strong>`
-        : `<strong>Deadline: ${when(due)}.</strong> Many reversals happen on their own before then. If it hasn't arrived by that time, send the complaint below.`}</div>`;
-    } else deadline = `<div class="deadline v-unknown" style="border:1px solid">${esc(r.rule)} Add the date and time to see your deadline.</div>`;
-    const amt = v("hamount") ? "₦" + v("hamount").replace(/^₦/, "") : "";
-    const dateTxt = t && !isNaN(t) ? when(t) : "";
-    const details = [`Date and time: ${blank(dateTxt, "date and time")}`, `Amount: ${blank(amt, "amount")}`,
-      `Account number: ${blank(v("hacct"), "your account number")}`, `Transaction reference: ${blank(v("href"), "reference from your debit alert")}`]
-      .concat($("htype").value === "transfer" ? [`Beneficiary: ${blank(v("hto"), "recipient's name and bank")}`] : []).join("\n");
-    const bankLetter = `Subject: Complaint: ${r.what}, ${blank(amt, "amount")}, not reversed
-
-Dear ${blank(v("hbank"), "Bank")} Customer Care,
-
-I am writing to report ${r.what}. My account was debited, but the transaction did not complete and the money has not been reversed.
-
-${details}
-
-${r.rule} Please reverse the debit to my account and send me a complaint tracking number.
-
-Yours faithfully,
-${blank(v("hname"), "your full name")}
-${"[phone number]"}`;
-    const cpdLetter = `Subject: Escalation: unresolved complaint against ${blank(v("hbank"), "bank name")}
-
-The Director,
-Consumer Protection Department,
-Central Bank of Nigeria
-
-Dear Sir/Madam,
-
-I wish to escalate a complaint against ${blank(v("hbank"), "bank name")} about ${r.what} that has not been reversed.
-
-${details}
-
-I complained to the bank on [date of your complaint] (tracking number: [tracking number, if any]). ${r.rule} The bank has [not acknowledged my complaint within 3 days / not resolved it within 2 weeks].
-
-I attach my debit alert or statement and evidence of my complaint to the bank. I request that the CBN direct the bank to reverse the debit.
-
-Yours faithfully,
-${blank(v("hname"), "your full name")}
-[address]
-[phone number]
-[email]`;
-    $("hout").innerHTML = deadline +
-      `<label class="big" for="l1">1. Complaint to your bank</label><p class="small" style="margin:0 0 6px">Send by email or in the app's support chat, and keep a copy. Ask for a tracking number.</p>
-       <textarea id="l1">${esc(bankLetter)}</textarea><div class="btns"><button data-copy="l1">Copy</button><a class="ghost" id="m1" href="#">Open in email</a></div>
-       <label class="big" for="l2">2. If the bank doesn't fix it: escalate to the CBN</label><p class="small" style="margin:0 0 6px">Only after the bank fails to acknowledge within 3 days or resolve within 2 weeks. Fill in the parts in square brackets.</p>
-       <textarea id="l2">${esc(cpdLetter)}</textarea><div class="btns"><button data-copy="l2">Copy</button><a class="ghost" id="m2" href="#">Email cpd@cbn.gov.ng</a></div>`;
-    const mail = (to, txt) => { const [first, ...rest] = txt.split("\n"); return `mailto:${to}?subject=${encodeURIComponent(first.replace(/^Subject:\s*/, ""))}&body=${encodeURIComponent(rest.join("\n").trim())}`; };
-    $("m1").href = mail("", $("l1").value); $("m2").href = mail("cpd@cbn.gov.ng", $("l2").value);
-    ["l1", "l2"].forEach((id, k) => $(id).addEventListener("input", () => { $(k ? "m2" : "m1").href = mail(k ? "cpd@cbn.gov.ng" : "", $(id).value); }));
-    $("hout").querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
-      const ta = $(b.dataset.copy);
-      (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); })
-        .catch(() => { ta.select(); document.execCommand("copy"); });
-    }));
-  }
-  ["htype", "hwhen", "hamount", "hbank", "href", "hto", "hname", "hacct"].forEach(id => $(id).addEventListener("input", helper));
-  $("htype").addEventListener("change", helper);
-  let bt; $("bank").addEventListener("input", () => { clearTimeout(bt); bt = setTimeout(() => { if (DATA) renderBank(); }, 150); });
-  helper();
-  load();
-  setInterval(() => { if (!document.hidden) load(); }, 90000);
+  load(true).then(() => route(0));
+  setInterval(() => { if (!document.hidden) load(false); }, 90000);
 })();
 </script>
 </body>
