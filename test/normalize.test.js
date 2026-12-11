@@ -55,6 +55,10 @@ test("aggregate on real feeds", () => {
   assert.ok(ng.banks.length >= 30);
   const names = ng.banks.map(b => b.name);
   assert.equal(new Set(names).size, names.length, "no duplicate banks");
+  for (const b of ng.banks) {
+    const keys = b.signals.map(x => x.source + "|" + x.what);
+    assert.equal(new Set(keys).size, keys.length, `duplicate checks for ${b.name}`);
+  }
   assert.equal(ng.banks.find(b => b.name === "Wema Bank (ALAT)").status, "major");
   assert.equal(ng.banks.find(b => b.name === "Zenith Bank").status, "operational");
   const kuda = ng.banks.find(b => b.name === "Kuda");
